@@ -1,0 +1,251 @@
+{
+  "schema_id": "universal.media_primitives_grid.v1",
+  "generation": 1,
+  "default_regime": "default",
+  "lifecycle_order": [
+    "represented",
+    "applicable",
+    "proposed",
+    "dispatched",
+    "evaluated",
+    "verified",
+    "promoted"
+  ],
+  "axes": {
+    "target_width_px": { "kind": "integer_range", "low": 360, "high": 2160 },
+    "target_height_px": { "kind": "integer_range", "low": 640, "high": 3840 },
+    "target_fps": { "kind": "integer_range", "low": 15, "high": 120 },
+    "audio_sample_rate_hz": { "kind": "integer_range", "low": 8000, "high": 192000 },
+    "audio_channels": { "kind": "integer_range", "low": 1, "high": 8 },
+    "video_crf": { "kind": "integer_range", "low": 10, "high": 40 },
+    "audio_bitrate_kbps": { "kind": "integer_range", "low": 64, "high": 512 },
+    "dual_top_ratio": { "kind": "float_range", "low": 0.2, "high": 0.6 },
+    "pad_color_enabled": { "kind": "boolean" },
+    "burn_subtitles_default": { "kind": "boolean" },
+    "require_human_approval": { "kind": "boolean" },
+    "json_indent": { "kind": "integer_range", "low": 0, "high": 4 },
+    "smoke_timeout_sec": { "kind": "integer_range", "low": 5, "high": 120 }
+  },
+  "regimes": {
+    "default": {
+      "target_width_px": 1080,
+      "target_height_px": 1920,
+      "target_fps": 30,
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "video_crf": 20,
+      "audio_bitrate_kbps": 192,
+      "dual_top_ratio": 0.35,
+      "pad_color_enabled": true,
+      "burn_subtitles_default": true,
+      "require_human_approval": true,
+      "json_indent": 2,
+      "smoke_timeout_sec": 30
+    },
+    "high_quality": {
+      "target_width_px": 1080,
+      "target_height_px": 1920,
+      "target_fps": 60,
+      "audio_sample_rate_hz": 48000,
+      "audio_channels": 2,
+      "video_crf": 16,
+      "audio_bitrate_kbps": 256,
+      "dual_top_ratio": 0.35,
+      "pad_color_enabled": true,
+      "burn_subtitles_default": true,
+      "require_human_approval": true,
+      "json_indent": 2,
+      "smoke_timeout_sec": 60
+    }
+  },
+  "ledger": [
+    {
+      "regime": "default",
+      "stage": "verified",
+      "evidence": "Matches verified vertical canvas and audio sample-rate defaults."
+    },
+    {
+      "regime": "high_quality",
+      "stage": "verified",
+      "evidence": "Higher frame-rate, lower CRF, and higher audio bitrate profile."
+    }
+  ],
+  "constants": {
+    "allowed_numeric_literals": [0, 1, -1, 0.0, 1.0],
+    "even_divisor": 2,
+    "split_count": 2,
+    "sar_value": 1,
+    "half_ratio": 0.5,
+    "time_precision": 3,
+    "sha256_prefix_chars": 16,
+    "min_proof_ref_chars": 6,
+    "video_codec": "libx264",
+    "audio_codec": "aac",
+    "video_preset": "veryfast",
+    "pixel_format": "yuv420p",
+    "audio_sample_fmt": "fltp",
+    "audio_channel_layouts": {
+      "1": "mono",
+      "2": "stereo",
+      "6": "5.1",
+      "8": "7.1"
+    },
+    "scale_flags": "lanczos",
+    "pad_color": "black",
+    "subtitle_filter_name": "ass",
+    "ffmpeg_bin": "ffmpeg",
+    "container_ext": ".mp4",
+    "movflags_value": "+faststart",
+    "stderr_tail_chars": 800,
+    "allowed_layout_modes": [
+      "full_vertical_crop",
+      "dual_region_vertical"
+    ],
+    "allowed_rights_modes": [
+      "owned_original",
+      "written_permission",
+      "bounty_campaign",
+      "cc0_public_domain"
+    ],
+    "permission_proof_required_modes": [
+      "written_permission",
+      "bounty_campaign",
+      "cc0_public_domain"
+    ],
+    "escape_matrix": {
+      "level1": [
+        ["\\", "\\\\"],
+        ["'", "\\'"],
+        [":", "\\:"]
+      ],
+      "level2": [
+        ["\\", "\\\\"],
+        ["'", "\\'"],
+        [":", "\\:"],
+        [",", "\\,"],
+        [";", "\\;"],
+        ["[", "\\["],
+        ["]", "\\]"]
+      ],
+      "option_single_quote_escape": "'\\''"
+    },
+    "filter_specs": {
+      "trim_filter_name": "trim",
+      "setpts_filter_name": "setpts",
+      "atrim_filter_name": "atrim",
+      "asetpts_filter_name": "asetpts",
+      "aresample_filter_name": "aresample",
+      "exempt_aresample_predecessors": [
+        "loudnorm",
+        "anullsrc",
+        "aevalsrc",
+        "sine"
+      ],
+      "video_base_label": "v_base",
+      "video_sub_label": "v_sub",
+      "audio_out_label": "a_out",
+      "top_in_label": "v_top_in",
+      "bot_in_label": "v_bot_in",
+      "top_out_label": "v_top",
+      "bot_out_label": "v_bot",
+      "stacked_label": "v_stk",
+      "smoke_tmp_dir": "/tmp",
+      "smoke_dir_prefix": "mp_escape_smoke_",
+      "smoke_canvas": {
+        "width_px": 64,
+        "height_px": 64,
+        "duration_sec": 0.5,
+        "fps": 10,
+        "sample_rate_hz": 48000,
+        "color": "blue",
+        "channel_layout": "stereo",
+        "test_filename": "it's,test[1];a:b.ass",
+        "output_name": "smoke.mp4",
+        "video_codec": "libx264",
+        "audio_codec": "aac",
+        "pixel_format": "yuv420p",
+        "preset": "ultrafast",
+        "sample_text": "Straße مرحبا! 日本語、"
+      },
+      "smoke_ass": {
+        "font_name": "DejaVu Sans",
+        "font_size": 10,
+        "primary_colour": "&H00FFFFFF",
+        "secondary_colour": "&H0000FFFF",
+        "outline_colour": "&H00000000",
+        "back_colour": "&H80000000",
+        "alignment": 2,
+        "margin_px": 4,
+        "end_timestamp": "0:00:00.50",
+        "start_timestamp": "0:00:00.00"
+      }
+    },
+    "unicode": {
+      "normalization_form": "NFKC",
+      "strip_categories": ["Cc"],
+      "strip_codepoints_hex": [
+        "202a",
+        "202b",
+        "202c",
+        "202d",
+        "202e",
+        "2066",
+        "2067",
+        "2068",
+        "2069"
+      ]
+    },
+    "schema_ids": {
+      "input_plan": "universal.stream_clip_plan.v1",
+      "output_bundle": "universal.draft_publish_bundle.v1",
+      "scheduler_envelope": "universal.draft_scheduler_envelope.v1"
+    },
+    "monetization": {
+      "low_risk_mode": "owned_original",
+      "low_risk_value": "low",
+      "high_reused_risk_value": "high_reused_content_review_risk",
+      "medium_risk_value": "medium_transformative_review",
+      "unknown_risk_value": "unknown_review_required"
+    },
+    "diagnostic_codes": {
+      "empty_graph": "ERR_EMPTY_GRAPH",
+      "aresample_before_atrim": "ERR_ARESAMPLE_BEFORE_ATRIM",
+      "atrim_missing_asetpts": "ERR_ATRIM_MISSING_ASETPTS",
+      "missing_atrim": "ERR_MISSING_ATRIM",
+      "aresample_without_atrim": "WARN_ARESAMPLE_WITHOUT_ATRIM",
+      "unbalanced_brackets": "ERR_UNBALANCED_BRACKETS",
+      "unsupported_layout": "ERR_UNSUPPORTED_LAYOUT",
+      "invalid_plan_schema": "ERR_INVALID_PLAN_SCHEMA",
+      "auto_publish_forbidden": "ERR_AUTO_PUBLISH_FORBIDDEN",
+      "approval_required": "ERR_APPROVAL_REQUIRED",
+      "rights_missing_or_denied": "ERR_RIGHTS_MISSING_OR_DENIED",
+      "rights_mode_disallowed": "ERR_RIGHTS_MODE_DISALLOWED",
+      "missing_proof_ref": "ERR_MISSING_PROOF_REF",
+      "invalid_timestamp": "ERR_INVALID_TIMESTAMP",
+      "invalid_clip_entry": "ERR_INVALID_CLIP_ENTRY",
+      "invalid_clips_container": "ERR_INVALID_CLIPS_CONTAINER"
+    }
+  },
+  "conformance": {
+    "forbidden_domain_tokens": [
+      "gta",
+      "fortnite",
+      "valorant",
+      "minecraft",
+      "twitch",
+      "tiktok",
+      "youtube",
+      "instagram",
+      "facebook",
+      "twitter",
+      "snapchat",
+      "postiz",
+      "real_estate",
+      "mortgage",
+      "healthcare",
+      "fintech",
+      "ecommerce",
+      "hospitality"
+    ]
+  }
+}

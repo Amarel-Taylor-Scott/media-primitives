@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "media-primitives"
+version = "0.1.0"
+description = "Pure-stdlib FFmpeg filtergraph escaping, atrim-before-aresample validation, vertical layout builders, and fail-closed draft-only clip plan compilation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Teleion Labs" }]
+keywords = ["ffmpeg", "filtergraph", "escaping", "subtitles", "ass", "vertical-video", "rights-gate", "configuration-grid"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Multimedia :: Video",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[project.scripts]
+media-primitives = "media_primitives.cli:main"
+
+[tool.setuptools]
+packages = ["media_primitives", "media_primitives.config"]
+
+[tool.setuptools.package-dir]
+"" = "src"
+"media_primitives.config" = "config"
+
+[tool.setuptools.package-data]
+"media_primitives.config" = ["*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
